@@ -6,6 +6,25 @@
     ftl: { label: 'Fort Lauderdale / Broward', phone: '(954) 204-0658', tel: '9542040658' },
   };
 
+  // Pages with <html lang="es"> get Spanish. The fields and what is sent stay the same.
+  const TEXT = {
+    en: {
+      sending: 'Sending...', sent: 'Sent', call: 'call', callUs: 'call us.',
+      ok: (ref, calls) => `<strong>Your request was sent.</strong> Reference ${ref}. If your car is stuck somewhere right now, please also ${calls}.`,
+      missing: (list) => `<strong>Not sent yet.</strong> Please check these: ${list}.`,
+      failed: (calls) => `<strong>Your request did not go through.</strong> Do not wait for a reply. Please ${calls}.`,
+      fields: { metro: 'which area', name: 'your name', phone: 'a 10-digit phone number', city: 'the town', issue: 'what is wrong' },
+    },
+    es: {
+      sending: 'Enviando...', sent: 'Enviado', call: 'llame al', callUs: 'llámenos.',
+      ok: (ref, calls) => `<strong>Recibimos su mensaje.</strong> Referencia ${ref}. Si el carro está varado ahora mismo, también ${calls}.`,
+      missing: (list) => `<strong>Todavía no se envió.</strong> Revise lo siguiente: ${list}.`,
+      failed: (calls) => `<strong>Su mensaje no se envió.</strong> No espere una respuesta. Por favor, ${calls}.`,
+      fields: { metro: 'la zona', name: 'su nombre', phone: 'un teléfono de 10 dígitos', city: 'la ciudad', issue: 'qué le pasa al carro' },
+    },
+  };
+  const T = TEXT[document.documentElement.lang] || TEXT.en;
+
   const callLink = (metro) => `<a href="tel:${LINES[metro].tel}">${LINES[metro].phone}</a>`;
   const bothCalls = `${LINES.tampa.label}: ${callLink('tampa')}<br>${LINES.ftl.label}: ${callLink('ftl')}`;
 
@@ -45,21 +64,21 @@
       e.preventDefault();
       if (button.disabled) return;
       button.disabled = true;
-      button.textContent = 'Sending...';
+      button.textContent = T.sending;
       note.hidden = true;
       const out = await send(form, source);
-      const calls = LINES[out.metro] ? `call ${callLink(out.metro)}` : `call us.<br>${bothCalls}`;
+      const calls = LINES[out.metro] ? `${T.call} ${callLink(out.metro)}` : `${T.callUs}<br>${bothCalls}`;
       note.hidden = false;
       if (out.ok) {
         note.className = 'lead-note lead-note-ok';
-        note.innerHTML = `<strong>Your request was sent.</strong> Reference ${out.reference}. If your car is stuck somewhere right now, please also ${calls}.`;
+        note.innerHTML = T.ok(out.reference, calls);
         form.reset();
-        button.textContent = 'Sent';
+        button.textContent = T.sent;
       } else {
         note.className = 'lead-note lead-note-bad';
         note.innerHTML = out.missing
-          ? `<strong>Not sent yet.</strong> Please check these: ${out.missing.map((m) => ({ metro: 'which area', name: 'your name', phone: 'a 10-digit phone number', city: 'the town', issue: 'what is wrong' }[m] || m)).join(', ')}.`
-          : `<strong>Your request did not go through.</strong> Do not wait for a reply. Please ${calls}.`;
+          ? T.missing(out.missing.map((m) => T.fields[m] || m).join(', '))
+          : T.failed(calls);
         button.disabled = false;
         button.textContent = label;
       }

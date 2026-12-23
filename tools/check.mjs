@@ -27,6 +27,8 @@ const BANNED = [
   [/\b(for|with) (over |more than )?\d+\+? years|\d+\+? years (of|in) (experience|business|service)|decades of|since (19|20)\d\d, we/i, 'years-in-business claim'],
   [/\b(\d[\d,]*\+?|thousands of|hundreds of) (happy |satisfied )?(customers|drivers served|cars repaired|vehicles serviced|repairs completed)/i, 'customer-count claim'],
   [/\b(arrive|there|to you|respon\w+|dispatch\w*)\b[^.]{0,25}\b(in|within|under) (about )?\d+(\s*[-–]\s*\d+)? ?min/i, 'response-minutes claim'],
+  [/24 horas|garant[ií]a|a[nñ]os de experiencia|asegurad[oa]s|hablamos español|se habla español/i, 'Spanish claim'],
+  [/DOT (inspection|compliant|certif)|DOT-compliant|(we|can) (delete|remove) (the |your )?(DPF|EGR|DEF|emissions)/i, 'diesel claim'],
   [/27-point|scheduled time, period|credited toward|priority (response|scheduling)|free (upfront )?quote|no extra charge/i, 'unconfirmed promise'],
   [/lower overhead|shop markup|better price|lower prices|cost less overall|competitive (prices|quotes)|cheaper than (a |the )?(shop|dealer|traditional)|less than (traditional|dealer)|save(s)? thousands|pass (our|the) savings/i, 'cheaper-than-a-shop claim'],
   [/plug[- ](and|&)[- ]patch|condition ratings|written report|photo documentation/i, 'unconfirmed service'],
@@ -72,6 +74,13 @@ for (const f of files) {
   const m = f.match(/^blog\/(.+)\.html$/);
   if (m && m[1] !== 'index' && !blogIndex.includes(`href="/blog/${m[1]}"`)) bad('blog/index.html', `article not listed: ${m[1]}`);
 }
+
+const sitemap = read('sitemap.xml');
+for (const f of files.filter((x) => x.endsWith('.html') && x !== '404.html')) {
+  const url = 'https://autorepairmobilemechanic.com/' + f.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+  if (!sitemap.includes(`<loc>${url}</loc>`)) bad('sitemap.xml', `page not listed: ${url}`);
+}
+for (const m of sitemap.matchAll(/<loc>https:\/\/autorepairmobilemechanic\.com([^<]*)<\/loc>/g)) if (!exists(m[1])) bad('sitemap.xml', `no such page: ${m[1]}`);
 
 const titles = new Map();
 const pages = files.filter((f) => f.endsWith('.html'));
