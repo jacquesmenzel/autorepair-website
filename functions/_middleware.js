@@ -46,8 +46,16 @@ export function newPath(pathname) {
   return null;
 }
 
+// Our own check scripts live in /tools. They are not part of the site.
+export function isPrivate(pathname) {
+  let p = pathname;
+  try { p = decodeURIComponent(p); } catch { /* keep it as it came */ }
+  return /^\/+tools(\/|$)/i.test(p);
+}
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  if (isPrivate(url.pathname)) return new Response("Not found", { status: 404 });
   const target = newPath(url.pathname);
   if (DUPLICATE_HOSTS.has(url.hostname)) {
     // One hop: the old address and the old host are fixed together.

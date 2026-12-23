@@ -1,11 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 80" fill="none">
   <!-- Auto Repair Mobile Mechanic Full Logo -->
-  <defs>
-    <linearGradient id="ar-grad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#e63946"/>
-      <stop offset="100%" stop-color="#c1121f"/>
-    </linearGradient>
-  </defs>
   <!-- Icon: Gear with wrench -->
   <g transform="translate(6, 4)">
     <!-- Outer gear -->

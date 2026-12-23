@@ -4,16 +4,19 @@
   const L = window.Leads;
   if (!L || document.getElementById('contact-form')) return; // the contact page already has the full form
 
+  // A city page offers its own number only. Everywhere else, both.
+  const own = L.LINES[document.body.dataset.metro];
+  const calls = own ? `${own.label}: <a href="tel:${own.tel}">${own.phone}</a>` : L.bothCalls;
+
   const box = document.createElement('div');
   box.className = 'msg';
   box.innerHTML = `
     <button type="button" class="msg-open" aria-expanded="false" aria-controls="msg-panel">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
       <span>Message us</span>
     </button>
     <section class="msg-panel" id="msg-panel" aria-label="Message us" hidden>
       <header><strong>Tell us about the car</strong><button type="button" class="msg-close" aria-label="Close">&times;</button></header>
-      <p class="msg-call">Fastest is a call.<br>${L.bothCalls}</p>
+      <p class="msg-call">Fastest is a call.<br>${calls}</p>
       <form hidden>
         <fieldset><legend>Which area?</legend>
           <label><input type="radio" name="metro" value="tampa" required> Tampa Bay</label>
