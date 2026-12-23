@@ -29,6 +29,7 @@ const BANNED = [
   [/\b(arrive|there|to you|respon\w+|dispatch\w*)\b[^.]{0,25}\b(in|within|under) (about )?\d+(\s*[-–]\s*\d+)? ?min/i, 'response-minutes claim'],
   [/27-point|scheduled time, period|credited toward|priority (response|scheduling)|free (upfront )?quote|no extra charge/i, 'unconfirmed promise'],
   [/lower overhead|shop markup|better price|lower prices|cost less overall|competitive (prices|quotes)|cheaper than (a |the )?(shop|dealer|traditional)|less than (traditional|dealer)|save(s)? thousands|pass (our|the) savings/i, 'cheaper-than-a-shop claim'],
+  [/plug[- ](and|&)[- ]patch|condition ratings|written report|photo documentation/i, 'unconfirmed service'],
   [/torque specs perform|8 articles|load more articles/i, 'leftover'],
   [/we know [^.]{0,40}traffic|strategically located|expertise matters|main roads we use|local landmarks near/i, 'filler reason'],
 ];
@@ -98,6 +99,12 @@ for (const f of pages) {
     if (NUMBER[other].re.test(t)) bad(f, `${NUMBER[metro].name} page has the ${NUMBER[other].name} number`);
     if (!NUMBER[metro].re.test(t)) bad(f, `no ${NUMBER[metro].name} number`);
     if (!t.includes(`data-metro="${metro}"`)) bad(f, 'data-metro is missing or wrong, so the message panel offers the wrong number');
+  }
+
+  if (f === 'index.html' || f.startsWith('locations/')) {
+    const h1 = (t.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1] || '').replace(/<[^>]+>/g, '');
+    if (!/mobile mechanic/i.test(h1)) bad(f, `"mobile mechanic" is not in the h1: ${h1.trim()}`);
+    if (!/mobile mechanic/i.test(t.match(/<title>([^<]*)/)?.[1] || '')) bad(f, '"mobile mechanic" is not in the title');
   }
 
   const title = t.match(/<title>([^<]*)<\/title>/)?.[1].trim();
