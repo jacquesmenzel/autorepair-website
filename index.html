@@ -13,15 +13,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mobile Mechanic in Tampa and Fort Lauderdale | We Come to You">
 <meta name="twitter:description" content="Car repair where you park, in Tampa Bay and Broward County, Florida. Batteries, starters, brakes, AC, diagnostics. Call your city's number.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="alternate" hreflang="en" href="https://autorepairmobilemechanic.com/">
 <link rel="alternate" hreflang="es" href="https://autorepairmobilemechanic.com/es/mecanico-a-domicilio">
 <link rel="alternate" hreflang="x-default" href="https://autorepairmobilemechanic.com/">
 <link rel="canonical" href="https://autorepairmobilemechanic.com/">
-<link rel="stylesheet" href="/css/style.css?v=20261223c">
+<link rel="preload" href="/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261224a">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
@@ -118,11 +118,12 @@
     <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
+<main>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-bg">
-    <img src="/images/hero-mechanic.jpg" alt="Professional mobile mechanic working on car" loading="eager">
+    <picture><source media="(max-width:768px) and (max-aspect-ratio:3/4)" srcset="/images/hero-mechanic-phone.webp" width="720" height="960"><img src="/images/hero-mechanic-1920.webp" srcset="/images/hero-mechanic-1200.webp 1200w, /images/hero-mechanic-1920.webp 1920w" sizes="max(100vw, 134vh)" width="1920" height="1440" alt="Professional mobile mechanic working on car" fetchpriority="high"></picture>
     <div class="hero-overlay"></div>
   </div>
   <div class="container hero-content">
@@ -176,7 +177,7 @@
     </div>
     <div class="services-grid">
       <a href="/services/brake-repair" class="service-card" data-aos="fade-up">
-        <div class="service-img"><img src="/images/mech-brakes.jpg" alt="Brake repair service" loading="lazy"></div>
+        <div class="service-img"><img src="/images/mech-brakes-800.webp" srcset="/images/mech-brakes-480.webp 480w, /images/mech-brakes-800.webp 800w, /images/mech-brakes-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="675" alt="Brake repair service" loading="lazy"></div>
         <div class="service-content">
           <h3>Brake Repair</h3>
           <p>Pads, rotors, calipers & fluid flush. Don't drive on bad brakes — we come to you.</p>
@@ -184,7 +185,7 @@
         </div>
       </a>
       <a href="/services/oil-change" class="service-card" data-aos="fade-up" data-delay="50">
-        <div class="service-img"><img src="/images/oil-change.jpg" alt="Oil change service" loading="lazy"></div>
+        <div class="service-img"><img src="/images/oil-change-800.webp" srcset="/images/oil-change-480.webp 480w, /images/oil-change-800.webp 800w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="800" height="533" alt="Oil change service" loading="lazy"></div>
         <div class="service-content">
           <h3>Oil Change</h3>
           <p>Conventional, synthetic & high-mileage. New filter, and a look at fluids, belts and tires.</p>
@@ -192,7 +193,7 @@
         </div>
       </a>
       <a href="/services/engine-diagnostics" class="service-card" data-aos="fade-up" data-delay="100">
-        <div class="service-img"><img src="/images/engine-diagnostics-new.jpg" alt="Engine diagnostics" loading="lazy"></div>
+        <div class="service-img"><img src="/images/engine-diagnostics-new-800.webp" srcset="/images/engine-diagnostics-new-480.webp 480w, /images/engine-diagnostics-new-800.webp 800w, /images/engine-diagnostics-new-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="655" alt="Engine diagnostics" loading="lazy"></div>
         <div class="service-content">
           <h3>Engine Diagnostics</h3>
           <p>Check engine light? Full computer diagnostics — we find the real problem, not just read codes.</p>
@@ -200,7 +201,7 @@
         </div>
       </a>
       <a href="/services/battery-replacement" class="service-card" data-aos="fade-up" data-delay="0">
-        <div class="service-img"><img src="/images/mech-battery.jpg" alt="Battery replacement" loading="lazy"></div>
+        <div class="service-img"><img src="/images/mech-battery-800.webp" srcset="/images/mech-battery-480.webp 480w, /images/mech-battery-800.webp 800w, /images/mech-battery-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="675" alt="Battery replacement" loading="lazy"></div>
         <div class="service-content">
           <h3>Battery & Electrical</h3>
           <p>Florida heat kills batteries fast. Testing, replacement & electrical troubleshooting.</p>
@@ -208,7 +209,7 @@
         </div>
       </a>
       <a href="/services/ac-repair" class="service-card" data-aos="fade-up" data-delay="50">
-        <div class="service-img"><img src="/images/ac-repair-new.jpg" alt="AC repair" loading="lazy"></div>
+        <div class="service-img"><img src="/images/ac-repair-new-800.webp" srcset="/images/ac-repair-new-480.webp 480w, /images/ac-repair-new-800.webp 800w, /images/ac-repair-new-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="655" alt="AC repair" loading="lazy"></div>
         <div class="service-content">
           <h3>AC Repair</h3>
           <p>In Florida, AC is a necessity. Recharge, compressor, condenser — stay cool.</p>
@@ -216,7 +217,7 @@
         </div>
       </a>
       <a href="/services/starter-alternator" class="service-card" data-aos="fade-up" data-delay="100">
-        <div class="service-img"><img src="/images/starter-alternator-new.jpg" alt="Starter alternator repair" loading="lazy"></div>
+        <div class="service-img"><img src="/images/starter-alternator-new-800.webp" srcset="/images/starter-alternator-new-480.webp 480w, /images/starter-alternator-new-800.webp 800w, /images/starter-alternator-new-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="655" alt="Starter alternator repair" loading="lazy"></div>
         <div class="service-content">
           <h3>Starter & Alternator</h3>
           <p>Car won't start? Dimming lights? Tested first, then repaired where the car sits.</p>
@@ -224,7 +225,7 @@
         </div>
       </a>
       <a href="/services/cooling-system" class="service-card" data-aos="fade-up" data-delay="0">
-        <div class="service-img"><img src="/images/cooling-system-new.jpg" alt="Cooling system service" loading="lazy"></div>
+        <div class="service-img"><img src="/images/cooling-system-new-800.webp" srcset="/images/cooling-system-new-480.webp 480w, /images/cooling-system-new-800.webp 800w, /images/cooling-system-new-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="655" alt="Cooling system service" loading="lazy"></div>
         <div class="service-content">
           <h3>Cooling System</h3>
           <p>Overheating? Radiator, thermostat, water pump & hose service at your location.</p>
@@ -232,7 +233,7 @@
         </div>
       </a>
       <a href="/services/emergency-roadside" class="service-card" data-aos="fade-up" data-delay="50">
-        <div class="service-img"><img src="/images/mech-roadside.jpg" alt="Emergency roadside assistance" loading="lazy"></div>
+        <div class="service-img"><img src="/images/mech-roadside-800.webp" srcset="/images/mech-roadside-480.webp 480w, /images/mech-roadside-800.webp 800w, /images/mech-roadside-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="675" alt="Emergency roadside assistance" loading="lazy"></div>
         <div class="service-content">
           <h3>Emergency Roadside</h3>
           <p>Stranded in a lot or at home? Jump starts, batteries and on-site diagnosis.</p>
@@ -240,7 +241,7 @@
         </div>
       </a>
       <a href="/services/fleet-services" class="service-card" data-aos="fade-up" data-delay="100">
-        <div class="service-img"><img src="/images/fleet-services-new.jpg" alt="Fleet services" loading="lazy"></div>
+        <div class="service-img"><img src="/images/fleet-services-new-800.webp" srcset="/images/fleet-services-new-480.webp 480w, /images/fleet-services-new-800.webp 800w, /images/fleet-services-new-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="670" alt="Fleet services" loading="lazy"></div>
         <div class="service-content">
           <h3>Fleet Services</h3>
           <p>Keep your fleet running. Scheduled maintenance & repairs for business vehicles.</p>
@@ -248,7 +249,7 @@
         </div>
       </a>
       <a href="/services/pre-purchase-inspection" class="service-card" data-aos="fade-up" data-delay="0">
-        <div class="service-img"><img src="/images/pre-purchase-inspection-new.jpg" alt="Pre-purchase inspection" loading="lazy"></div>
+        <div class="service-img"><img src="/images/pre-purchase-inspection-new-800.webp" srcset="/images/pre-purchase-inspection-new-480.webp 480w, /images/pre-purchase-inspection-new-800.webp 800w, /images/pre-purchase-inspection-new-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="655" alt="Pre-purchase inspection" loading="lazy"></div>
         <div class="service-content">
           <h3>Pre-Purchase Inspection</h3>
           <p>Buying a used car? We inspect it before you buy — saving you from costly surprises.</p>
@@ -256,7 +257,7 @@
         </div>
       </a>
       <a href="/services/transmission-service" class="service-card" data-aos="fade-up" data-delay="50">
-        <div class="service-img"><img src="/images/transmission-service-new.jpg" alt="Transmission service" loading="lazy"></div>
+        <div class="service-img"><img src="/images/transmission-service-new-800.webp" srcset="/images/transmission-service-new-480.webp 480w, /images/transmission-service-new-800.webp 800w, /images/transmission-service-new-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="655" alt="Transmission service" loading="lazy"></div>
         <div class="service-content">
           <h3>Transmission Service</h3>
           <p>Slipping or shifting rough? Fluid changes, diagnostics & solenoid repair on-site.</p>
@@ -264,7 +265,7 @@
         </div>
       </a>
       <a href="/services/fuel-pump-repair" class="service-card" data-aos="fade-up" data-delay="100">
-        <div class="service-img"><img src="/images/fuel-pump-repair-new.jpg" alt="Fuel pump repair" loading="lazy"></div>
+        <div class="service-img"><img src="/images/fuel-pump-repair-new-800.webp" srcset="/images/fuel-pump-repair-new-480.webp 480w, /images/fuel-pump-repair-new-800.webp 800w, /images/fuel-pump-repair-new-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="655" alt="Fuel pump repair" loading="lazy"></div>
         <div class="service-content">
           <h3>Fuel Pump Repair</h3>
           <p>Sputtering or stalling? Fuel pump diagnosis and replacement at your location.</p>
@@ -272,7 +273,7 @@
         </div>
       </a>
       <a href="/services/coolant-flush" class="service-card" data-aos="fade-up" data-delay="0">
-        <div class="service-img"><img src="/images/coolant-flush-new.jpg" alt="Coolant flush service" loading="lazy"></div>
+        <div class="service-img"><img src="/images/coolant-flush-new-800.webp" srcset="/images/coolant-flush-new-480.webp 480w, /images/coolant-flush-new-800.webp 800w, /images/coolant-flush-new-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="655" alt="Coolant flush service" loading="lazy"></div>
         <div class="service-content">
           <h3>Coolant Flush</h3>
           <p>Keep your engine cool in Florida heat. Complete coolant flush & fill service.</p>
@@ -280,7 +281,7 @@
         </div>
       </a>
       <a href="/services/suspension-repair" class="service-card" data-aos="fade-up" data-delay="50">
-        <div class="service-img"><img src="/images/suspension-repair-new.jpg" alt="Suspension repair" loading="lazy"></div>
+        <div class="service-img"><img src="/images/suspension-repair-new-800.webp" srcset="/images/suspension-repair-new-480.webp 480w, /images/suspension-repair-new-800.webp 800w, /images/suspension-repair-new-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="655" alt="Suspension repair" loading="lazy"></div>
         <div class="service-content">
           <h3>Suspension Repair</h3>
           <p>Rough ride or clunking? Shocks, struts, ball joints & control arms replaced on-site.</p>
@@ -288,7 +289,7 @@
         </div>
       </a>
       <a href="/services/exhaust-repair" class="service-card" data-aos="fade-up" data-delay="100">
-        <div class="service-img"><img src="/images/exhaust-repair-new.jpg" alt="Exhaust repair" loading="lazy"></div>
+        <div class="service-img"><img src="/images/exhaust-repair-new-800.webp" srcset="/images/exhaust-repair-new-480.webp 480w, /images/exhaust-repair-new-800.webp 800w, /images/exhaust-repair-new-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="655" alt="Exhaust repair" loading="lazy"></div>
         <div class="service-content">
           <h3>Exhaust Repair</h3>
           <p>Loud exhaust or rattling? Muffler, catalytic converter & pipe repair at your door.</p>
@@ -296,7 +297,7 @@
         </div>
       </a>
       <a href="/services/tire-service" class="service-card" data-aos="fade-up" data-delay="0">
-        <div class="service-img"><img src="/images/mech-tire.jpg" alt="Changing a flat tire at the car" loading="lazy"></div>
+        <div class="service-img"><img src="/images/mech-tire-800.webp" srcset="/images/mech-tire-480.webp 480w, /images/mech-tire-800.webp 800w, /images/mech-tire-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="675" alt="Changing a flat tire at the car" loading="lazy"></div>
         <div class="service-content">
           <h3>Tire Repair</h3>
           <p>Flat repair, spare change, rotation and pressure lights, where the car is parked.</p>
@@ -304,7 +305,7 @@
         </div>
       </a>
       <a href="/services/tune-up" class="service-card" data-aos="fade-up" data-delay="50">
-        <div class="service-img"><img src="/images/tune-up-new.jpg" alt="Tune-up service" loading="lazy"></div>
+        <div class="service-img"><img src="/images/tune-up-new-800.webp" srcset="/images/tune-up-new-480.webp 480w, /images/tune-up-new-800.webp 800w, /images/tune-up-new-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="655" alt="Tune-up service" loading="lazy"></div>
         <div class="service-content">
           <h3>Tune-Up</h3>
           <p>Restore power & fuel efficiency. Spark plugs, filters & ignition system service.</p>
@@ -312,7 +313,7 @@
         </div>
       </a>
       <a href="/services/timing-belt" class="service-card" data-aos="fade-up" data-delay="100">
-        <div class="service-img"><img src="/images/timing-belt-new.jpg" alt="Timing belt replacement" loading="lazy"></div>
+        <div class="service-img"><img src="/images/timing-belt-new-800.webp" srcset="/images/timing-belt-new-480.webp 480w, /images/timing-belt-new-800.webp 800w, /images/timing-belt-new-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="655" alt="Timing belt replacement" loading="lazy"></div>
         <div class="service-content">
           <h3>Timing Belt</h3>
           <p>Prevent catastrophic engine damage. Timing belt & chain replacement on-site.</p>
@@ -320,7 +321,7 @@
         </div>
       </a>
       <a href="/services/water-pump" class="service-card" data-aos="fade-up" data-delay="0">
-        <div class="service-img"><img src="/images/water-pump-new.jpg" alt="Water pump replacement" loading="lazy"></div>
+        <div class="service-img"><img src="/images/water-pump-new-800.webp" srcset="/images/water-pump-new-480.webp 480w, /images/water-pump-new-800.webp 800w, /images/water-pump-new-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="655" alt="Water pump replacement" loading="lazy"></div>
         <div class="service-content">
           <h3>Water Pump</h3>
           <p>Leaking or overheating? Water pump replacement to keep your engine cool.</p>
@@ -328,7 +329,7 @@
         </div>
       </a>
       <a href="/services/radiator-repair" class="service-card" data-aos="fade-up" data-delay="50">
-        <div class="service-img"><img src="/images/radiator-repair-new.jpg" alt="Radiator repair" loading="lazy"></div>
+        <div class="service-img"><img src="/images/radiator-repair-new-800.webp" srcset="/images/radiator-repair-new-480.webp 480w, /images/radiator-repair-new-800.webp 800w, /images/radiator-repair-new-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="655" alt="Radiator repair" loading="lazy"></div>
         <div class="service-content">
           <h3>Radiator Repair</h3>
           <p>Radiator leaking or clogged? Repair and replacement at your location.</p>
@@ -336,7 +337,7 @@
         </div>
       </a>
       <a href="/services/power-steering" class="service-card" data-aos="fade-up" data-delay="100">
-        <div class="service-img"><img src="/images/power-steering-new.jpg" alt="Power steering repair" loading="lazy"></div>
+        <div class="service-img"><img src="/images/power-steering-new-800.webp" srcset="/images/power-steering-new-480.webp 480w, /images/power-steering-new-800.webp 800w, /images/power-steering-new-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="655" alt="Power steering repair" loading="lazy"></div>
         <div class="service-content">
           <h3>Power Steering</h3>
           <p>Stiff steering or whining noise? Pump, rack & fluid service at your door.</p>
@@ -344,7 +345,7 @@
         </div>
       </a>
       <a href="/services/spark-plugs" class="service-card" data-aos="fade-up" data-delay="0">
-        <div class="service-img"><img src="/images/spark-plugs-new.jpg" alt="Spark plug replacement" loading="lazy"></div>
+        <div class="service-img"><img src="/images/spark-plugs-new-800.webp" srcset="/images/spark-plugs-new-480.webp 480w, /images/spark-plugs-new-800.webp 800w, /images/spark-plugs-new-1200.webp 1200w" sizes="(max-width:548px) calc(100vw - 48px), (max-width:768px) 452px, (max-width:1024px) 46vw, 368px" width="1200" height="655" alt="Spark plug replacement" loading="lazy"></div>
         <div class="service-content">
           <h3>Spark Plugs</h3>
           <p>Misfiring or rough idle? Fresh spark plugs restore power & fuel economy.</p>
@@ -363,7 +364,7 @@
   <div class="container">
     <div class="why-grid">
       <div class="why-image" data-aos="fade-right">
-        <img src="/images/mechanic-tools.jpg" alt="Professional mechanic with tools" loading="lazy">
+        <img src="/images/mechanic-tools-800.webp" width="800" height="533" alt="Professional mechanic with tools" loading="lazy">
         
       </div>
       <div class="why-content" data-aos="fade-left">
@@ -372,19 +373,19 @@
         <div class="why-features">
           <div class="why-feature">
             <div>
-              <h4>No Tow Truck Needed</h4>
+              <h3>No Tow Truck Needed</h3>
               <p>We come to where your car is — even if it won't start. Skip the tow truck fees.</p>
             </div>
           </div>
           <div class="why-feature">
             <div>
-              <h4>Save Hours of Your Day</h4>
+              <h3>Save Hours of Your Day</h3>
               <p>No waiting rooms, no rides to the shop. Work, relax, or watch us work.</p>
             </div>
           </div>
           <div class="why-feature">
             <div>
-              <h4>Transparent, Upfront Quotes</h4>
+              <h3>Transparent, Upfront Quotes</h3>
               <p>You approve the price before the work starts, and anything extra needs your OK first.</p>
             </div>
           </div>
@@ -413,7 +414,7 @@
           </div>
           <div class="location-cta">
             <a href="tel:9542040658" class="btn btn-primary btn-sm">(954) 204-0658</a>
-            <a href="/locations/fort-lauderdale" class="btn btn-outline btn-sm">Learn More</a>
+            <a href="/locations/fort-lauderdale" class="btn btn-outline btn-sm">More About Fort Lauderdale</a>
           </div>
         </div>
       </div>
@@ -428,7 +429,7 @@
           </div>
           <div class="location-cta">
             <a href="tel:8133080288" class="btn btn-primary btn-sm">(813) 308-0288</a>
-            <a href="/locations/tampa" class="btn btn-outline btn-sm">Learn More</a>
+            <a href="/locations/tampa" class="btn btn-outline btn-sm">More About Tampa</a>
           </div>
         </div>
       </div>
@@ -460,34 +461,34 @@
 <section style="padding:80px 0;background:var(--bg-dark,#0a0a0a)">
   <div class="container">
     <div style="text-align:center;margin-bottom:48px">
-      <span style="color:var(--primary,#00c896);font-weight:600;text-transform:uppercase;letter-spacing:2px;font-size:.85rem">From Our Blog</span>
+      <span style="color:var(--primary-text);font-weight:600;text-transform:uppercase;letter-spacing:2px;font-size:.85rem">From Our Blog</span>
       <h2 style="font-size:2.2rem;margin-top:12px">Latest Articles</h2>
       <p style="color:var(--gray,#999);max-width:600px;margin:12px auto 0">Tips, maintenance guides, and car care advice from our technicians.</p>
     </div>
     <div class="article-grid">
       <a href="/blog/check-engine-light-top-10-causes" style="background:var(--card-bg,#141414);border-radius:16px;padding:26px;text-decoration:none;color:inherit;border:1px solid rgba(255,255,255,0.06);transition:transform .3s,border-color .3s" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='var(--primary,#00c896)'" onmouseout="this.style.transform='none';this.style.borderColor='rgba(255,255,255,0.06)'">
-        <span style="color:var(--primary,#00c896);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px">Diagnostics</span>
+        <span style="color:var(--primary-text);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px">Diagnostics</span>
         <h3 style="font-size:1.15rem;margin:12px 0 8px;line-height:1.4">Check Engine Light On? Top 10 Causes and What to Do</h3>
         <p style="color:var(--gray,#999);font-size:.9rem;line-height:1.6">Learn the 10 most common causes, from loose gas caps to catalytic converter failure. Know when it's safe to drive and when to stop immediately.</p>
-        <span style="color:var(--primary,#00c896);font-size:.85rem;font-weight:600;margin-top:16px;display:inline-block">Read More</span>
+        <span style="color:var(--primary-text);font-size:.85rem;font-weight:600;margin-top:16px;display:inline-block">Read More</span>
       </a>
       <a href="/blog/car-ac-not-cold-enough-florida" style="background:var(--card-bg,#141414);border-radius:16px;padding:26px;text-decoration:none;color:inherit;border:1px solid rgba(255,255,255,0.06);transition:transform .3s,border-color .3s" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='var(--primary,#00c896)'" onmouseout="this.style.transform='none';this.style.borderColor='rgba(255,255,255,0.06)'">
-        <span style="color:var(--primary,#00c896);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px">AC Repair</span>
+        <span style="color:var(--primary-text);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px">AC Repair</span>
         <h3 style="font-size:1.15rem;margin:12px 0 8px;line-height:1.4">Car AC Not Cold Enough in Florida? Here's Why</h3>
         <p style="color:var(--gray,#999);font-size:.9rem;line-height:1.6">Car AC blowing warm air in Florida heat? Learn the top causes and fixes. Mobile AC diagnosis and repair at your location.</p>
-        <span style="color:var(--primary,#00c896);font-size:.85rem;font-weight:600;margin-top:16px;display:inline-block">Read More</span>
+        <span style="color:var(--primary-text);font-size:.85rem;font-weight:600;margin-top:16px;display:inline-block">Read More</span>
       </a>
       <a href="/blog/5-signs-your-brakes-need-replacing" style="background:var(--card-bg,#141414);border-radius:16px;padding:26px;text-decoration:none;color:inherit;border:1px solid rgba(255,255,255,0.06);transition:transform .3s,border-color .3s" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='var(--primary,#00c896)'" onmouseout="this.style.transform='none';this.style.borderColor='rgba(255,255,255,0.06)'">
-        <span style="color:var(--primary,#00c896);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px">Brakes</span>
+        <span style="color:var(--primary-text);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px">Brakes</span>
         <h3 style="font-size:1.15rem;margin:12px 0 8px;line-height:1.4">5 Warning Signs Your Brakes Need Replacing</h3>
         <p style="color:var(--gray,#999);font-size:.9rem;line-height:1.6">Squealing, grinding, or soft pedal? Learn the 5 critical warning signs that your brakes need immediate attention before it becomes dangerous.</p>
-        <span style="color:var(--primary,#00c896);font-size:.85rem;font-weight:600;margin-top:16px;display:inline-block">Read More</span>
+        <span style="color:var(--primary-text);font-size:.85rem;font-weight:600;margin-top:16px;display:inline-block">Read More</span>
       </a>
       <a href="/blog/car-battery-dying-florida-heat" style="background:var(--card-bg,#141414);border-radius:16px;padding:26px;text-decoration:none;color:inherit;border:1px solid rgba(255,255,255,0.06);transition:transform .3s,border-color .3s" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='var(--primary,#00c896)'" onmouseout="this.style.transform='none';this.style.borderColor='rgba(255,255,255,0.06)'">
-        <span style="color:var(--primary,#00c896);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px">Battery</span>
+        <span style="color:var(--primary-text);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px">Battery</span>
         <h3 style="font-size:1.15rem;margin:12px 0 8px;line-height:1.4">Why Florida Heat Kills Car Batteries</h3>
         <p style="color:var(--gray,#999);font-size:.9rem;line-height:1.6">AAA puts typical battery life at about three years in hot southern areas. Learn the warning signs and how to extend your battery life in South Florida.</p>
-        <span style="color:var(--primary,#00c896);font-size:.85rem;font-weight:600;margin-top:16px;display:inline-block">Read More</span>
+        <span style="color:var(--primary-text);font-size:.85rem;font-weight:600;margin-top:16px;display:inline-block">Read More</span>
       </a>
     </div>
     <div style="text-align:center;margin-top:40px">
@@ -499,7 +500,7 @@
 <!-- CTA -->
 <section class="cta-section">
   <div class="cta-bg">
-    <img src="/images/car-repair-2.jpg" alt="Auto repair background" loading="lazy">
+    <img src="/images/car-repair-2-800.webp" width="800" height="533" alt="Auto repair background" loading="lazy">
     <div class="cta-overlay"></div>
   </div>
   <div class="container cta-content" data-aos="fade-up">
@@ -512,14 +513,16 @@
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 <footer class="footer">
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand"><a href="/" class="logo"><img src="/images/logo-white.svg" alt="Auto Repair Mobile Mechanic" width="200" height="44" style="height:44px;width:auto"></a><p>Mobile car repair in Tampa Bay and Broward County, Florida. We come to where the car is parked.</p></div>
-      <div class="footer-col"><h4>Tampa Bay</h4><ul><li><a href="tel:8133080288">(813) 308-0288</a></li><li><a href="/locations/tampa">Tampa</a></li><li><a href="/services/car-wont-start-tampa">Car won't start, Tampa</a></li><li><a href="/locations/st-petersburg">St. Petersburg</a></li><li><a href="/locations/clearwater">Clearwater</a></li><li><a href="/locations/brandon">Brandon</a></li><li><a href="/locations/riverview">Riverview</a></li><li><a href="/locations/wesley-chapel">Wesley Chapel</a></li><li><a href="/locations/plant-city">Plant City</a></li></ul></div>
-      <div class="footer-col"><h4>Broward County</h4><ul><li><a href="tel:9542040658">(954) 204-0658</a></li><li><a href="/locations/fort-lauderdale">Fort Lauderdale</a></li><li><a href="/services/car-wont-start-fort-lauderdale">Car won't start, Fort Lauderdale</a></li><li><a href="/locations/hollywood-fl">Hollywood</a></li><li><a href="/locations/pompano-beach">Pompano Beach</a></li><li><a href="/locations/pembroke-pines">Pembroke Pines</a></li><li><a href="/locations/coral-springs">Coral Springs</a></li><li><a href="/locations/plantation">Plantation</a></li><li><a href="/locations/sunrise">Sunrise</a></li></ul></div>
-      <div class="footer-col"><h4>Company</h4><ul><li><a href="/services">Services</a></li><li><a href="/about">About</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li><li><a href="/es/mecanico-a-domicilio" hreflang="es" lang="es">Español</a></li></ul></div>
+      <div class="footer-col"><h2>Tampa Bay</h2><ul><li><a href="tel:8133080288">(813) 308-0288</a></li><li><a href="/locations/tampa">Tampa</a></li><li><a href="/services/car-wont-start-tampa">Car won't start, Tampa</a></li><li><a href="/locations/st-petersburg">St. Petersburg</a></li><li><a href="/locations/clearwater">Clearwater</a></li><li><a href="/locations/brandon">Brandon</a></li><li><a href="/locations/riverview">Riverview</a></li><li><a href="/locations/wesley-chapel">Wesley Chapel</a></li><li><a href="/locations/plant-city">Plant City</a></li></ul></div>
+      <div class="footer-col"><h2>Broward County</h2><ul><li><a href="tel:9542040658">(954) 204-0658</a></li><li><a href="/locations/fort-lauderdale">Fort Lauderdale</a></li><li><a href="/services/car-wont-start-fort-lauderdale">Car won't start, Fort Lauderdale</a></li><li><a href="/locations/hollywood-fl">Hollywood</a></li><li><a href="/locations/pompano-beach">Pompano Beach</a></li><li><a href="/locations/pembroke-pines">Pembroke Pines</a></li><li><a href="/locations/coral-springs">Coral Springs</a></li><li><a href="/locations/plantation">Plantation</a></li><li><a href="/locations/sunrise">Sunrise</a></li></ul></div>
+      <div class="footer-col"><h2>Company</h2><ul><li><a href="/services">Services</a></li><li><a href="/about">About</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li><li><a href="/es/mecanico-a-domicilio" hreflang="es" lang="es">Español</a></li></ul></div>
     </div>
     <div class="footer-bottom"><p>&copy; 2026 Auto Repair Mobile Mechanic. All rights reserved.</p></div>
   </div>
@@ -527,8 +530,8 @@
 
 <div class="mobile-cta" id="mobileCta"><a href="tel:8133080288" class="mobile-cta-btn">Call Tampa Bay</a><a href="tel:9542040658" class="mobile-cta-btn">Call Broward</a></div>
 
-<script src="/js/main.js?v=20261223c"></script>
-<script src="/js/leads.js?v=20261223c"></script>
-<script src="/chat-widget.js?v=20261223c"></script>
+<script src="/js/main.js?v=20261224a"></script>
+<script src="/js/leads.js?v=20261224a"></script>
+<script src="/chat-widget.js?v=20261224a"></script>
 </body>
 </html>

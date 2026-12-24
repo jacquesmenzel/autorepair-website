@@ -92,6 +92,8 @@
   const form = document.getElementById('contact-form');
   if (form) {
     ready().then((ok) => {
+      const panel = form.closest('.contact-panel');
+      if (panel) panel.classList.remove('checking');
       if (!ok) return;
       form.hidden = false;
       const off = document.getElementById('contact-form-off');

@@ -1,9 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+/* Fonts are served from this site (Google Fonts copies, SIL Open Font License). */
+@font-face{font-family:'Montserrat';font-weight:100 900;font-display:swap;src:url(/fonts/montserrat.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:400;font-display:swap;src:url(/fonts/poppins-400.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:500;font-display:swap;src:url(/fonts/poppins-500.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;font-display:swap;src:url(/fonts/poppins-600.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url(/fonts/poppins-700.woff2) format('woff2')}
+/* Stand-ins with the same letter width and line height, so text does not jump when the fonts arrive. */
+@font-face{font-family:'Poppins Fallback';font-weight:400 500;src:local('Arial'),local('Liberation Sans'),local('Roboto');size-adjust:114.1%;ascent-override:92.0%;descent-override:30.7%;line-gap-override:8.8%}
+@font-face{font-family:'Poppins Fallback';font-weight:600 700;src:local('Arial Bold'),local('Liberation Sans Bold'),local('Roboto Bold');size-adjust:107.1%;ascent-override:98.0%;descent-override:32.7%;line-gap-override:9.3%}
+@font-face{font-family:'Montserrat Fallback';font-weight:700 900;src:local('Arial Bold'),local('Liberation Sans Bold'),local('Roboto Bold');size-adjust:113.3%;ascent-override:85.5%;descent-override:22.2%;line-gap-override:0.0%}
 
 /* ===== RESET & VARIABLES ===== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --primary:#e63946;
+  --primary:#da3642;       /* red behind white letters: 4.5 to 1 or better */
+  --primary-text:#e84551;  /* the same red as letters on the dark cards */
   --primary-dark:#c62828;
   --primary-glow:rgba(230,57,70,.4);
   --accent:#ff6b35;
@@ -31,10 +41,11 @@
   --transition:all .3s cubic-bezier(.4,0,.2,1);
 }
 html{scroll-behavior:smooth;font-size:16px}
-body{font-family:'Poppins',system-ui,-apple-system,sans-serif;background:var(--dark);color:var(--gray-light);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}
+body{font-family:'Poppins','Poppins Fallback',system-ui,-apple-system,sans-serif;background:var(--dark);color:var(--gray-light);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+picture{display:contents}
 a{color:inherit;text-decoration:none;transition:var(--transition)}
-h1,h2,h3,h4{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;line-height:1.15;color:var(--white);letter-spacing:-.02em;text-wrap:balance}
+h1,h2,h3,h4{font-family:'Montserrat','Montserrat Fallback',system-ui,sans-serif;font-weight:800;line-height:1.15;color:var(--white);letter-spacing:-.02em;text-wrap:balance}
 h1{font-size:clamp(2.5rem,6vw,4.5rem)}
 h2{font-size:clamp(1.8rem,4vw,3rem)}
 h3{font-size:clamp(1.2rem,2.5vw,1.5rem)}
@@ -47,8 +58,8 @@ ul{list-style:none}
 .header.scrolled{background:rgba(9,9,11,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06);box-shadow:0 4px 30px rgba(0,0,0,.3)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;max-width:var(--max-w);margin:0 auto;padding:0 24px;height:var(--header-h)}
 .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1rem;color:var(--white)}
-.logo-text{font-family:'Montserrat',sans-serif;font-size:.95rem;letter-spacing:.05em}
-.logo-accent{color:var(--primary)}
+.logo-text{font-family:'Montserrat','Montserrat Fallback',sans-serif;font-size:.95rem;letter-spacing:.05em}
+.logo-accent{color:var(--primary-text)}
 .nav{display:flex;align-items:center;gap:4px}
 .nav a{color:rgba(255,255,255,.7);font-size:.85rem;font-weight:500;padding:8px 14px;border-radius:var(--radius-sm);transition:var(--transition)}
 .nav a:hover,.nav a.active{color:#fff;background:rgba(255,255,255,.08)}
@@ -87,7 +98,7 @@ ul{list-style:none}
 .hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.05)}
 .hero-overlay{position:absolute;inset:0;background:rgba(9,9,11,.8)}
 .hero-content{position:relative;z-index:2;text-align:center;padding-top:var(--header-h);max-width:850px}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(230,57,70,.1);color:var(--primary);padding:8px 20px;border-radius:50px;font-size:.85rem;font-weight:600;margin-bottom:28px;border:1px solid rgba(230,57,70,.25);backdrop-filter:blur(10px)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(230,57,70,.1);color:var(--primary-text);padding:8px 20px;border-radius:50px;font-size:.85rem;font-weight:600;margin-bottom:28px;border:1px solid rgba(230,57,70,.25);backdrop-filter:blur(10px)}
 .hero h1{margin-bottom:24px}
 .hero-sub{font-size:clamp(1rem,2vw,1.2rem);color:rgba(255,255,255,.65);max-width:650px;margin:0 auto 36px;line-height:1.8}
 .hero-sub strong{color:#fff}
@@ -97,7 +108,7 @@ ul{list-style:none}
 .hero-trust-divider{width:1px;height:16px;background:rgba(255,255,255,.15)}
 
 /* ===== BUTTONS ===== */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:50px;font-weight:600;font-size:.95rem;border:none;cursor:pointer;transition:var(--transition);text-align:center;font-family:'Poppins',sans-serif}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:50px;font-weight:600;font-size:.95rem;border:none;cursor:pointer;transition:var(--transition);text-align:center;font-family:'Poppins','Poppins Fallback',sans-serif}
 .btn-lg{padding:16px 36px;font-size:1rem}
 .btn-sm{padding:10px 22px;font-size:.85rem}
 .btn-primary{background:var(--primary);color:#fff;box-shadow:0 4px 15px rgba(0,0,0,.35)}
@@ -105,20 +116,20 @@ ul{list-style:none}
 .btn-glass{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(10px)}
 .btn-glass:hover{background:rgba(255,255,255,.15);transform:translateY(-2px);color:#fff}
 .btn-outline{color:var(--gray-light);border:1px solid var(--dark4);background:transparent;padding:12px 28px}
-.btn-outline:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary-text);transform:translateY(-2px)}
 
 /* ===== SECTION COMMON ===== */
 .section{padding:100px 0}
 .section-header{text-align:center;margin-bottom:60px}
-.section-tag{display:inline-block;color:var(--primary);font-size:.8rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px}
+.section-tag{display:inline-block;color:var(--primary-text);font-size:.8rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px}
 .section-desc{color:var(--gray);font-size:1.05rem;max-width:600px;margin:12px auto 0}
 
 /* ===== STATS ===== */
 .stats-section{padding:60px 0;background:var(--dark2);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:center}
 .stat-item{padding:20px}
-.stat-number{font-family:'Montserrat',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:var(--white);display:inline;line-height:1}
-.stat-suffix{font-family:'Montserrat',sans-serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:900;color:var(--primary);display:inline}
+.stat-number{font-family:'Montserrat','Montserrat Fallback',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:var(--white);display:inline;line-height:1}
+.stat-suffix{font-family:'Montserrat','Montserrat Fallback',sans-serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:900;color:var(--primary-text);display:inline}
 .stat-label{color:var(--gray);font-size:.9rem;margin-top:8px;font-weight:500}
 @media(max-width:640px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:20px}}
 
@@ -127,7 +138,7 @@ ul{list-style:none}
 .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .step-card{text-align:left;padding:32px 28px;background:var(--dark2);border:1px solid rgba(255,255,255,.05);border-radius:var(--radius-lg);position:relative;transition:var(--transition)}
 .step-card:hover{transform:translateY(-6px);border-color:rgba(230,57,70,.2);box-shadow:0 20px 40px rgba(0,0,0,.3)}
-.step-number{font-family:'Montserrat',sans-serif;font-size:1.5rem;font-weight:800;color:var(--primary);line-height:1;margin-bottom:14px}
+.step-number{font-family:'Montserrat','Montserrat Fallback',sans-serif;font-size:1.5rem;font-weight:800;color:var(--primary-text);line-height:1;margin-bottom:14px}
 .step-card h3{margin-bottom:10px}
 .step-card p{color:var(--gray);font-size:.92rem}
 @media(max-width:800px){.steps-grid{grid-template-columns:1fr;gap:16px}}
@@ -143,7 +154,7 @@ ul{list-style:none}
 .service-content{padding:24px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
 .service-content h3{margin-bottom:8px}
 .service-content p{color:var(--gray);font-size:.9rem;margin-bottom:12px}
-.service-link{color:var(--primary);font-size:.85rem;font-weight:600;margin-top:auto}
+.service-link{color:var(--primary-text);font-size:.85rem;font-weight:600;margin-top:auto}
 .service-card:hover .service-link{text-decoration:underline;text-underline-offset:3px}
 .services-more{text-align:center;margin-top:40px}
 @media(max-width:768px){.services-grid{grid-template-columns:1fr;max-width:500px;margin:0 auto}}
@@ -155,13 +166,13 @@ ul{list-style:none}
 .why-image{position:relative;border-radius:var(--radius-lg);overflow:hidden}
 .why-image img{width:100%;height:500px;object-fit:cover;border-radius:var(--radius-lg)}
 .why-image-badge{position:absolute;bottom:24px;right:24px;background:var(--primary);color:#fff;padding:20px;border-radius:var(--radius);text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
-.why-badge-number{display:block;font-family:'Montserrat',sans-serif;font-size:2.5rem;font-weight:900;line-height:1}
+.why-badge-number{display:block;font-family:'Montserrat','Montserrat Fallback',sans-serif;font-size:2.5rem;font-weight:900;line-height:1}
 .why-badge-text{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;opacity:.9}
 .why-content .section-tag{display:block;margin-bottom:8px}
 .why-content h2{margin-bottom:32px}
 .why-features{display:flex;flex-direction:column;gap:20px}
 .why-feature{border-left:3px solid var(--primary);padding-left:18px}
-.why-feature h4{color:var(--white);font-size:1rem;font-weight:700;margin-bottom:4px;font-family:'Montserrat',sans-serif}
+.why-feature h3{color:var(--white);font-size:1rem;font-weight:700;margin-bottom:4px;font-family:'Montserrat','Montserrat Fallback',sans-serif}
 .why-feature p{color:var(--gray);font-size:.9rem;margin:0}
 @media(max-width:900px){.why-grid{grid-template-columns:1fr;gap:40px}.why-image img{height:350px}}
 
@@ -173,12 +184,12 @@ ul{list-style:none}
 .review-stars{color:var(--gold);font-size:1.2rem;letter-spacing:2px;margin-bottom:16px}
 .review-card blockquote{color:var(--gray-light);font-size:.95rem;line-height:1.7;margin-bottom:20px;font-style:italic}
 .review-author{display:flex;align-items:center;gap:12px}
-.review-avatar{width:44px;height:44px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem;font-family:'Montserrat',sans-serif}
+.review-avatar{width:44px;height:44px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem;font-family:'Montserrat','Montserrat Fallback',sans-serif}
 .review-author strong{display:block;color:var(--white);font-size:.9rem}
 .review-author span{color:var(--gray);font-size:.8rem}
 .review-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:30px}
 .review-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--dark4);background:var(--dark3);color:var(--gray-light);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition)}
-.review-btn:hover{border-color:var(--primary);color:var(--primary)}
+.review-btn:hover{border-color:var(--primary);color:var(--primary-text)}
 .review-dots{display:flex;gap:8px}
 .review-dot{width:8px;height:8px;border-radius:50%;background:var(--dark4);cursor:pointer;transition:var(--transition)}
 .review-dot.active{background:var(--primary);width:24px;border-radius:4px}
@@ -207,7 +218,7 @@ ul{list-style:none}
 .brands-title{text-align:center;color:var(--gray);font-size:.85rem;margin-bottom:24px;font-weight:500}
 .brands-scroll{overflow:hidden}
 .brands-track{display:flex;gap:48px;animation:scrollBrands 30s linear infinite;white-space:nowrap}
-.brands-track span{font-family:'Montserrat',sans-serif;font-size:1rem;font-weight:700;color:rgba(255,255,255,.15);flex-shrink:0;text-transform:uppercase;letter-spacing:.05em}
+.brands-track span{font-family:'Montserrat','Montserrat Fallback',sans-serif;font-size:1rem;font-weight:700;color:rgba(255,255,255,.46);flex-shrink:0;text-transform:uppercase;letter-spacing:.05em}
 @keyframes scrollBrands{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
 /* ===== CTA ===== */
@@ -235,13 +246,13 @@ ul{list-style:none}
 .footer-brand{max-width:300px}
 .footer-brand .logo{margin-bottom:16px}
 .footer-brand p{color:var(--gray);font-size:.9rem;line-height:1.7}
-.footer-col h4{color:var(--white);font-family:'Montserrat',sans-serif;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.footer-col h2{color:var(--white);font-family:'Montserrat','Montserrat Fallback',sans-serif;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
 .footer-col ul li{margin-bottom:8px}
 .footer-col ul li a{color:var(--gray);font-size:.88rem;transition:var(--transition)}
-.footer-col ul li a:hover{color:var(--primary)}
+.footer-col ul li a:hover{color:var(--primary-text)}
 .footer-col ul li{color:var(--gray);font-size:.88rem}
 .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-top:1px solid rgba(255,255,255,.06);color:var(--gray);font-size:.85rem}
-.footer-phone{color:var(--primary);font-weight:700}
+.footer-phone{color:var(--primary-text);font-weight:700}
 
 /* Legacy footer template (older blog + older location pages) */
 .footer-content{max-width:var(--max-w);margin:0 auto;padding:0 24px}
@@ -249,14 +260,14 @@ ul{list-style:none}
 .footer > .footer-grid{max-width:var(--max-w);margin:0 auto;padding:0 24px 40px}
 .footer-content .footer-grid{padding-bottom:40px}
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
-.footer-grid h4,.footer-links h4{color:var(--white);font-family:'Montserrat',sans-serif;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.footer-grid h4,.footer-links h4{color:var(--white);font-family:'Montserrat','Montserrat Fallback',sans-serif;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
 .footer-links ul li,.footer-grid ul li{margin-bottom:8px}
 .footer-links ul li a,.footer-grid ul li a{color:var(--gray);font-size:.88rem;transition:var(--transition)}
-.footer-links ul li a:hover,.footer-grid ul li a:hover{color:var(--primary)}
+.footer-links ul li a:hover,.footer-grid ul li a:hover{color:var(--primary-text)}
 .footer-bottom-content{max-width:var(--max-w);margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .footer-legal{display:flex;gap:16px;flex-wrap:wrap}
 .footer-legal a{color:var(--gray);font-size:.85rem}
-.footer-legal a:hover{color:var(--primary)}
+.footer-legal a:hover{color:var(--primary-text)}
 @media(max-width:768px){
   .footer-top{grid-template-columns:1fr 1fr;gap:30px}
   .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
@@ -304,11 +315,11 @@ ul{list-style:none}
 .page-content p,.page-content li{color:var(--gray-light);font-size:1rem;line-height:1.8}
 .page-content ul{list-style:disc;padding-left:24px;margin-bottom:16px}
 .page-content ul li{margin-bottom:8px}
-.page-content a{color:var(--primary)}
+.page-content a{color:var(--primary-text)}
 .page-content a:hover{text-decoration:underline}
 .breadcrumb{font-size:.9rem;color:var(--gray);margin-bottom:14px}
 .breadcrumb a{color:var(--gray-light)}
-.breadcrumb a:hover{color:var(--primary)}
+.breadcrumb a:hover{color:var(--primary-text)}
 .breadcrumb span{opacity:.55;margin:0 10px}
 
 /* Legacy blog templates use ".content" instead of ".page-content" */
@@ -319,11 +330,11 @@ ul{list-style:none}
 .content p,.content li{color:var(--gray-light);font-size:1rem;line-height:1.8}
 .content ul{list-style:disc;padding-left:24px;margin-bottom:16px}
 .content ul li{margin-bottom:8px}
-.content a{color:var(--primary)}
+.content a{color:var(--primary-text)}
 .content a:hover{text-decoration:underline}
 .content table{width:100%;border-collapse:collapse;margin:16px 0 28px;background:var(--dark2);border:1px solid rgba(255,255,255,.06);border-radius:12px;overflow:hidden}
 .content th,.content td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06)}
-.content th{background:var(--dark3);color:var(--white);font-family:'Montserrat',sans-serif;font-weight:800;font-size:.9rem;text-align:left}
+.content th{background:var(--dark3);color:var(--white);font-family:'Montserrat','Montserrat Fallback',sans-serif;font-weight:800;font-size:.9rem;text-align:left}
 .content tr:last-child td{border-bottom:none}
 .cta-phones a{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(10px);padding:12px 18px;border-radius:999px;font-weight:700}
 .cta-phones a:hover{background:rgba(255,255,255,.15)}
@@ -380,7 +391,7 @@ a[href^="tel:"]{white-space:nowrap}
 .header-phones{display:flex;flex-direction:column;gap:2px;line-height:1.35;font-size:.78rem;white-space:nowrap}
 .header-phones a{color:rgba(255,255,255,.75)}
 .header-phones a strong{color:#fff}
-.header-phones a:hover strong{color:var(--primary)}
+.header-phones a:hover strong{color:var(--primary-text)}
 @media(max-width:1140px){.header-inner .nav a{padding:8px 9px;font-size:.8rem}}
 @media(max-width:960px){.header-phones{display:none}.header-inner .nav a{font-size:1.2rem;padding:13px 30px}}
 .mobile-cta-btn small{font-weight:600;opacity:.85}
@@ -397,7 +408,7 @@ a[href^="tel:"]{white-space:nowrap}
 .table-wrap{overflow-x:auto;margin:16px 0 28px;border:1px solid rgba(255,255,255,.1);border-radius:12px}
 .guide table{width:100%;border-collapse:collapse;background:var(--dark2);min-width:520px}
 .guide th,.guide td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;vertical-align:top;font-size:.93rem;line-height:1.55;color:var(--gray-light)}
-.guide th{background:var(--dark3);color:var(--white);font-family:'Montserrat',sans-serif;font-size:.86rem}
+.guide th{background:var(--dark3);color:var(--white);font-family:'Montserrat','Montserrat Fallback',sans-serif;font-size:.86rem}
 .guide tr:last-child td{border-bottom:none}
 .callout{border-left:4px solid var(--accent);background:var(--dark3);border-radius:0 12px 12px 0;padding:18px 20px;margin:24px 0}
 .callout p:last-child{margin:0}
@@ -423,10 +434,12 @@ a[href^="tel:"]{white-space:nowrap}
 .contact-panel legend{color:#fff;font-weight:600;margin-bottom:6px;font-size:.9rem}
 .contact-panel fieldset label{display:inline-flex;gap:8px;align-items:center;margin-right:20px;color:var(--gray-light)}
 .contact-panel fieldset input{width:auto}
+/* Keeps the form's place while js/leads.js checks that it works, so the page does not jump */
+.contact-panel.checking{min-height:85vh}
 @media(max-width:600px){.contact-panel{padding:20px}.contact-panel .two{grid-template-columns:1fr}}
 
 .msg{position:fixed;right:20px;bottom:20px;z-index:998}
-.msg-open{display:flex;align-items:center;gap:8px;background:var(--dark4);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:12px 18px;font:600 .9rem 'Poppins',sans-serif;cursor:pointer;box-shadow:var(--shadow-lg)}
+.msg-open{display:flex;align-items:center;gap:8px;background:var(--dark4);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:12px 18px;font:600 .9rem 'Poppins','Poppins Fallback',sans-serif;cursor:pointer;box-shadow:var(--shadow-lg)}
 .msg-panel{position:absolute;right:0;bottom:60px;width:min(350px,calc(100vw - 32px));max-height:min(620px,75vh);overflow-y:auto;background:var(--dark3);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px;box-shadow:var(--shadow-lg);font-size:.9rem}
 .msg-panel header{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:8px}
 .msg-close{background:none;border:0;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;padding:4px 8px}
@@ -443,7 +456,7 @@ a[href^="tel:"]{white-space:nowrap}
 .info-box ul{list-style:disc;padding-left:22px;margin:0 0 16px}
 .info-box ul:last-child{margin:0}
 .info-box li{margin-bottom:6px}
-.info-box a{color:var(--primary)}
+.info-box a{color:var(--primary-text)}
 .info-box .two-col{column-count:2;column-gap:24px}
 @media(max-width:848px){.info-box{margin:0 24px 40px;padding:22px}}
 /* A button inside article text keeps white letters */
@@ -463,7 +476,9 @@ a[href^="tel:"]{white-space:nowrap}
   .page-hero .container{padding:0}
   .page-hero h1{font-size:1.75rem}
 }
-.card-tag{color:var(--primary);font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.card-tag{color:var(--primary-text);font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
 #blog-articles h3{font-size:1.1rem;line-height:1.4}
 /* Tables fit a phone, so the answer column is not cut off */
 @media(max-width:600px){.guide table{min-width:0}.guide th,.guide td{padding:10px;font-size:.86rem;overflow-wrap:break-word}}
+/* Links inside sentences are underlined, as on the guide pages, so color is not the only sign */
+.page-content p a:not(.btn),.page-content li a:not(.btn),.content p a:not(.btn),.content li a:not(.btn),.page-hero p a,.info-box a,.guide cite a,.breadcrumb a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}

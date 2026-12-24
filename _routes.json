@@ -1,5 +1,5 @@
 {
   "version": 1,
   "include": ["/*"],
-  "exclude": ["/images/*", "/css/*", "/js/*", "/chat-widget.js", "/robots.txt"]
+  "exclude": ["/images/*", "/fonts/*", "/css/*", "/js/*", "/chat-widget.js", "/robots.txt"]
 }
