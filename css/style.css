@@ -482,3 +482,6 @@ a[href^="tel:"]{white-space:nowrap}
 @media(max-width:600px){.guide table{min-width:0}.guide th,.guide td{padding:10px;font-size:.86rem;overflow-wrap:break-word}}
 /* Links inside sentences are underlined, as on the guide pages, so color is not the only sign */
 .page-content p a:not(.btn),.page-content li a:not(.btn),.content p a:not(.btn),.content li a:not(.btn),.page-hero p a,.info-box a,.guide cite a,.breadcrumb a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+/* The slide-in blocks start 30px to the side: keep that from making the page wider than a phone */
+section{overflow-x:clip}
