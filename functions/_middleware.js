@@ -25,7 +25,7 @@ const TOWNS = {
   // Old South Florida towns with no page of their own: the nearest city page.
   doral: FTL, "coral-gables": FTL, hallandale: FTL, "hallandale-beach": FTL, "miami-lakes": FTL, miami: FTL,
   "miami-beach": FTL, hialeah: FTL, aventura: FTL, "boca-raton": FTL, "wilton-manors": FTL, "dania-beach": FTL,
-  "miami-gardens": FTL, "north-lauderdale": FTL, "lighthouse-point": FTL, parkland: FTL,
+  "miami-gardens": FTL, "north-lauderdale": FTL, "lauderdale-lakes": "/locations/lauderhill", "lighthouse-point": FTL, parkland: FTL,
 };
 
 const PAGES = {
@@ -40,6 +40,9 @@ export function newPath(pathname) {
   if (PAGES[p]) return PAGES[p];
   const town = p.match(/^\/(?:city|locations-\d+|locations|)\/?([a-z-]+?)-fl(?:-\d+)?$/);
   if (town && TOWNS[town[1]] && p !== TOWNS[town[1]]) return TOWNS[town[1]];
+  // An old broken link ran several folders together: /services/x/blog/locations/services/y is /services/y.
+  const tangled = p.match(/^\/services\/[a-z0-9-]+\/(?:blog|locations|services)\/.*?services\/([a-z0-9-]+)$/);
+  if (tangled) return "/services/" + tangled[1];
   // The old site also served every page again under /city/.
   const copy = p.match(/^\/city\/((?:blog|locations|services)(?:\/[a-z0-9-]+)?|about|contact|reviews)$/);
   if (copy) return "/" + (copy[1] === "locations" ? "" : copy[1]);

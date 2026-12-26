@@ -415,6 +415,7 @@ a[href^="tel:"]{white-space:nowrap}
 .callout strong{color:#fff}
 .guide details{border:1px solid rgba(255,255,255,.1);border-radius:12px;background:var(--dark2);margin-bottom:10px}
 .guide summary{cursor:pointer;padding:15px 18px;color:#fff;font-weight:600;line-height:1.5}
+.guide summary h3{display:inline;margin:0;font:inherit;color:inherit}
 .guide details p{padding:0 18px 16px;margin:0}
 .guide .sources{font-size:.85rem;border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding-top:18px}
 .guide .sources li,.guide .sources p{font-size:.85rem;line-height:1.6}
